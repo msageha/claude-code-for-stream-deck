@@ -2,9 +2,9 @@
 # checksum の再解決は mise-lock.yaml (週次) が行う。
 [tools]
 node = "26.13.1"
-prek = "0.5.10"
+prek = "0.5.11"
 actionlint = "1.7.12"
-dprint = "0.64.3"
+dprint = "0.65.0"
 
 [env]
 # `mise.local.toml` (git 管理外) を併置すると、ローカルだけの値で上書きできる。

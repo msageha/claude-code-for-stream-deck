@@ -1,4 +1,7 @@
 # ツールのバージョンは Renovate (mise manager) が bump する。latest 指定にしない。
+# 版を固定しない指定にする tool には node = { version = "26", minimum_release_age = "7d" } のように
+# tool option で猶予を付ける。Renovate の lock file maintenance は公開日を見ずに mise lock --bump で
+# 版を上げ、safe mode (MISE_SAFE=1) で動くため project の [settings] を読まない。
 # checksum の再解決は mise-lock.yaml (週次) が行う。
 [tools]
 node = "26.13.1"
@@ -74,6 +77,3 @@ run = "npm run typecheck"
 
 [settings]
 lockfile = true
-# 版を固定しない指定 (node = "26"、python = "3.14" 等) の tool を lockFileMaintenance の mise lock --bump が上げるとき、
-# 公開から 7 日未満の版を選ばない。Renovate は lockFileMaintenance の猶予期間を判定できないので、mise に守らせる
-minimum_release_age = "7d"

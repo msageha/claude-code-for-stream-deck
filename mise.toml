@@ -74,3 +74,6 @@ run = "npm run typecheck"
 
 [settings]
 lockfile = true
+# 版を固定しない指定 (node = "26"、python = "3.14" 等) の tool を lockFileMaintenance の mise lock --bump が上げるとき、
+# 公開から 7 日未満の版を選ばない。Renovate は lockFileMaintenance の猶予期間を判定できないので、mise に守らせる
+minimum_release_age = "7d"

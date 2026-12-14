@@ -1,3 +1,6 @@
+# mise.lock の形式 (lockfile_version = 5) を読めるのは 2026.11.15 から
+min_version = "2026.11.15"
+
 # exact version で pin し、latest にしない (Renovate が mise.lock と合わせて更新する)。
 # checksum の再解決は mise-lock.yaml (週次) が行う。
 [tools]

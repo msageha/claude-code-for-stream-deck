@@ -1,17 +1,10 @@
 {
-  "json": {
-  },
-  "markdown": {
-  },
-  "toml": {
-  },
-  "yaml": {
-  },
   "excludes": [
     "**/node_modules",
     "**/*-lock.json",
-    "mise.lock",
-    "com.paultyng.agentsd.sdPlugin/bin"
+    "**/pnpm-lock.yaml",
+    "../mise.lock",
+    "../com.paultyng.agentsd.sdPlugin/bin"
   ],
   "plugins": [
     "https://plugins.dprint.dev/json-0.28.2.wasm@f794e524fa2f9fca7dfb09e27569ab56ce4e80942d2f2c0f5e557fec6a3b0849",

@@ -21,6 +21,8 @@ concurrency:
 jobs:
   mise-lock:
     name: mise-lock
+    # fork からの PR は head ref が base リポジトリに無く、GITHUB_TOKEN で push もできないため skip する。
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     permissions:
       contents: write # mise.lock の更新を push するため
       pull-requests: write # schedule の実行で mise.lock の更新の PR を作るため
@@ -43,6 +45,9 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
+          # 省くと、mise を取得するときに公開から 24 時間を過ぎた最新版を選ぶ。CI と同じ版に固定する
+          # renovate: depName=jdx/mise
+          version: 2026.12.4
           install: false
           cache: false
 

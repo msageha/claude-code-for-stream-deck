@@ -1,13 +1,16 @@
-# ツールのバージョンは Renovate (mise manager) が bump する。latest 指定にしない。
-# 版を固定しない指定にする tool には node = { version = "26", minimum_release_age = "7d" } のように
-# tool option で猶予を付ける。Renovate の lock file maintenance は公開日を見ずに mise lock --bump で
-# 版を上げ、safe mode (MISE_SAFE=1) で動くため project の [settings] を読まない。
+# exact version で pin し、latest にしない (Renovate が mise.lock と合わせて更新する)。
 # checksum の再解決は mise-lock.yaml (週次) が行う。
 [tools]
-node = "26.14.0"
 prek = "0.6.0"
-actionlint = "1.7.12"
+jactionlint = "v2.7.1"
 dprint = "0.66.1"
+fnox = "v1.51.0"
+gitleaks = "8.30.1"
+typos = "1.53.0"
+zizmor = "1.33.1"
+# jactionlint は PATH の shellcheck で run: を検査するため、ローカルと CI で揃えて pin する
+shellcheck = "0.12.0"
+node = "26.14.0"
 
 [env]
 # `mise.local.toml` (git 管理外) を併置すると、ローカルだけの値で上書きできる。
@@ -21,9 +24,10 @@ dprint = "0.66.1"
 # フックで、以下の 2 つとは別物:
 #   - git commit hook (.git/hooks/pre-commit, prek install が登録する)
 #   - Claude Code の HTTP hooks (~/.claude/settings.json, `mise run hooks:install` が登録する)
+# CI では git hook を入れない。CI は prek を直接実行し、prek を入れない job では prek install が失敗して警告になる
 postinstall = """
 npm install
-prek install
+[ -n "${CI:-}" ] || prek install
 """
 
 [tasks.build]
@@ -75,5 +79,18 @@ run = "npm run test:coverage"
 description = "tsc --noEmit"
 run = "npm run typecheck"
 
+[tasks.pre-commit]
+description = "全ファイルに pre-commit の hook を実行する (CI の prek job のうち online の検査を除く部分)"
+# no-commit-to-branch は検証ではないので、main を checkout したままでも検証できるよう外す。
+# SKIP= の環境変数ではなく option で外すのは、Windows の cmd で動かないため
+run = "prek run --all-files --skip no-commit-to-branch"
+
 [settings]
 lockfile = true
+# 手元の mise use / mise upgrade 等がリモートの候補から版を選ぶとき、公開日を取得できる版のうち公開から 7 日未満のものを選ばない
+minimum_release_age = "7d"
+
+# 手元でも CI の --locked と同じく mise.lock に無い版を拒否する。[settings] の locked はユーザーのグローバルな
+# tool にも効くので、このリポジトリの tool だけに効く tool_config に置く
+[tool_config]
+locked = true

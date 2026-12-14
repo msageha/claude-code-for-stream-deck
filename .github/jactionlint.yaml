@@ -11,8 +11,8 @@ rules:
       - actions/checkout
       - jdx/mise-action
       - actions/setup-node
-      # dope-corp/.github の reusable workflow。リポジトリ名だけのパターンでは reusable workflow に一致しない
-      - dope-corp/.github/.github/workflows/*
+      # msageha/.github の reusable workflow。リポジトリ名だけのパターンでは reusable workflow に一致しない
+      - msageha/.github/.github/workflows/*
   # 止まった job が runner の時間を使い続けないよう、上限を 30 分にする
   timeout-too-long:
     max: 30

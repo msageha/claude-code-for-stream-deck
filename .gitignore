@@ -6,7 +6,7 @@
 !/.github/
 !/.github/**/
 !/.github/CODEOWNERS
-!/.github/jactionlint.yaml
+!/.github/arbitre.yaml
 !/.github/workflows/ci.yaml
 !/.github/workflows/mise-lock.yaml
 !/.github/workflows/pr-title.yaml
